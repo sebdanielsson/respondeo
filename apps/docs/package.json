@@ -30,7 +30,7 @@
     "@tailwindcss/webpack": "^4.3.5",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.10",
-    "@types/react": "^19.3.2",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.15.0",
     "eslint-config-next": "16.4.6",
