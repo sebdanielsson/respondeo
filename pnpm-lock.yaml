@@ -242,7 +242,7 @@ importers:
     devDependencies:
       '@dreamsicle.io/stylelint-config-tailwindcss':
         specifier: ^1.3.2
-        version: 1.3.2(stylelint@18.1.0)
+        version: 1.3.2(stylelint@18.2.0)
       '@fumadocs/cli':
         specifier: ^1.9.4
         version: 1.9.4
@@ -277,14 +277,14 @@ importers:
         specifier: ^1.96.0
         version: 1.96.0
       stylelint:
-        specifier: ^18.1.0
-        version: 18.1.0
+        specifier: ^18.2.0
+        version: 18.2.0
       stylelint-config-html:
         specifier: ^2.0.0
-        version: 2.0.0(postcss-html@2.0.1(postcss@8.5.33))(stylelint@18.1.0)
+        version: 2.0.0(postcss-html@2.0.1(postcss@8.5.34))(stylelint@18.2.0)
       stylelint-config-standard:
         specifier: ^41.1.0
-        version: 41.1.0(stylelint@18.1.0)
+        version: 41.1.0(stylelint@18.2.0)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -369,7 +369,7 @@ importers:
     devDependencies:
       '@dreamsicle.io/stylelint-config-tailwindcss':
         specifier: ^1.3.2
-        version: 1.3.2(stylelint@18.1.0)
+        version: 1.3.2(stylelint@18.2.0)
       '@tailwindcss/webpack':
         specifier: ^4.3.5
         version: 4.3.5
@@ -404,14 +404,14 @@ importers:
         specifier: ^4.23.1
         version: 4.23.1
       stylelint:
-        specifier: ^18.1.0
-        version: 18.1.0
+        specifier: ^18.2.0
+        version: 18.2.0
       stylelint-config-html:
         specifier: ^2.0.0
-        version: 2.0.0(postcss-html@2.0.1(postcss@8.5.34))(stylelint@18.1.0)
+        version: 2.0.0(postcss-html@2.0.1(postcss@8.5.34))(stylelint@18.2.0)
       stylelint-config-standard:
         specifier: ^41.1.0
-        version: 41.1.0(stylelint@18.1.0)
+        version: 41.1.0(stylelint@18.2.0)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -5379,8 +5379,8 @@ packages:
     peerDependencies:
       stylelint: ^18.0.0
 
-  stylelint@18.1.0:
-    resolution: {integrity: sha512-QbF/IY7KY6lZRhYU/vmPU1KYxc71wgkXdgeptqzTh3lbnZps6WHaskfPjpL6Fh4JaCzwkKKitVcMrpfQTSwwPA==}
+  stylelint@18.2.0:
+    resolution: {integrity: sha512-QTXlfi4m+jnei3ZgWOk4NqtLdCXEGNaM8MYAu9mCx+f+WrXJXL6qZiM9mA/GU8ZFZLZry/8vxFwPJTBVcy5MfQ==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -6211,9 +6211,9 @@ snapshots:
 
   '@dotenvx/primitives@0.8.0': {}
 
-  '@dreamsicle.io/stylelint-config-tailwindcss@1.3.2(stylelint@18.1.0)':
+  '@dreamsicle.io/stylelint-config-tailwindcss@1.3.2(stylelint@18.2.0)':
     dependencies:
-      stylelint: 18.1.0
+      stylelint: 18.2.0
 
   '@drizzle-team/brocli@0.10.2': {}
 
@@ -9942,13 +9942,6 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss-html@2.0.1(postcss@8.5.33):
-    dependencies:
-      htmlparser2: 9.1.0
-      js-tokens: 9.0.1
-      postcss: 8.5.33
-      postcss-safe-parser: 7.1.0(postcss@8.5.33)
-
   postcss-html@2.0.1(postcss@8.5.34):
     dependencies:
       htmlparser2: 9.1.0
@@ -9964,10 +9957,6 @@ snapshots:
       postcss: 8.5.34
       tsx: 4.23.15
       yaml: 2.9.1
-
-  postcss-safe-parser@7.1.0(postcss@8.5.33):
-    dependencies:
-      postcss: 8.5.33
 
   postcss-safe-parser@7.1.0(postcss@8.5.34):
     dependencies:
@@ -10606,26 +10595,21 @@ snapshots:
     optionalDependencies:
       '@babel/core': 7.29.13
 
-  stylelint-config-html@2.0.0(postcss-html@2.0.1(postcss@8.5.33))(stylelint@18.1.0):
-    dependencies:
-      postcss-html: 2.0.1(postcss@8.5.33)
-      stylelint: 18.1.0
-
-  stylelint-config-html@2.0.0(postcss-html@2.0.1(postcss@8.5.34))(stylelint@18.1.0):
+  stylelint-config-html@2.0.0(postcss-html@2.0.1(postcss@8.5.34))(stylelint@18.2.0):
     dependencies:
       postcss-html: 2.0.1(postcss@8.5.34)
-      stylelint: 18.1.0
+      stylelint: 18.2.0
 
-  stylelint-config-recommended@19.1.0(stylelint@18.1.0):
+  stylelint-config-recommended@19.1.0(stylelint@18.2.0):
     dependencies:
-      stylelint: 18.1.0
+      stylelint: 18.2.0
 
-  stylelint-config-standard@41.1.0(stylelint@18.1.0):
+  stylelint-config-standard@41.1.0(stylelint@18.2.0):
     dependencies:
-      stylelint: 18.1.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.1.0)
+      stylelint: 18.2.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.2.0)
 
-  stylelint@18.1.0:
+  stylelint@18.2.0:
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
@@ -10640,8 +10624,8 @@ snapshots:
       ignore: 7.0.17
       import-meta-resolve: 4.2.0
       picomatch: 4.0.7
-      postcss: 8.5.33
-      postcss-safe-parser: 7.1.0(postcss@8.5.33)
+      postcss: 8.5.34
+      postcss-safe-parser: 7.1.0(postcss@8.5.34)
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
       tinyglobby: 0.2.17
