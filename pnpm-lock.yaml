@@ -313,8 +313,8 @@ importers:
         specifier: ~1.7.29
         version: 1.7.29(@better-auth/core@1.7.29(@better-auth/utils@0.5.1)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.18)(kysely@0.29.9)(nanostores@1.5.5))(@better-auth/utils@0.5.1)(drizzle-orm@0.45.4(kysely@0.29.9)(postgres@4.2.0))
       '@scalar/nextjs-api-reference':
-        specifier: ^0.12.25
-        version: 0.12.25(next@16.4.6(@babel/core@7.29.13)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
+        specifier: ^0.12.26
+        version: 0.12.26(next@16.4.6(@babel/core@7.29.13)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.4.6(@babel/core@7.29.13)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -2035,27 +2035,27 @@ packages:
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
 
-  '@scalar/client-side-rendering@0.4.26':
-    resolution: {integrity: sha512-kXiejhQ4lAj5vB51LcbboG1G3mTk1LkzP+3vKYlTqahOKHBT6k6IOCkwM6Skop3luNsJMT00PhQvgZb3LCYsYg==}
+  '@scalar/client-side-rendering@0.4.27':
+    resolution: {integrity: sha512-S7a3n/Vqh28wDca1tyh4M9K/iSX2RBMWe5BXsx5fbOiNxyw5oUOkwAc6ZxCd2ksXeupUrKUZ1l+5DBmABfeiEQ==}
     engines: {node: '>=22'}
 
   '@scalar/helpers@0.21.0':
     resolution: {integrity: sha512-nHjnvFOspXPRwxPh7lrykO2PhF1WrCtfPZa6dLqZt55+eIhfuFzacv3K/O1yLipvQ/vUbw0/2x2WXXoMDiCSDg==}
     engines: {node: '>=22'}
 
-  '@scalar/nextjs-api-reference@0.12.25':
-    resolution: {integrity: sha512-MHJyEkEHfy4PIsa2vQSZdIxOm0Wt7aB9/RbaYd2KTKpTIlPjsCe+b2GRnOjAIPuqpsvqoM/GVLZ19/W2u7bwDw==}
+  '@scalar/nextjs-api-reference@0.12.26':
+    resolution: {integrity: sha512-wsSd7RQS05cxxJZMO0Lwcw+5cTJe7LeFocC8tDkETphwY41HLDblIxp88l1Ki1TNknm36MQab7rCXOmuzsRxVQ==}
     engines: {node: '>=22'}
     peerDependencies:
       next: ^15.0.0 || ^16.0.0
       react: ^19.0.0
 
-  '@scalar/schemas@0.22.0':
-    resolution: {integrity: sha512-ir9MK2k+tY/vEtGbRPcLBVR4sXAozOQmGJWTan3nL6g9NPm1h8BPSh+tY3t+Jz1Di/lZ3qb4Sh0Uc1Ft/SESGg==}
+  '@scalar/schemas@0.22.1':
+    resolution: {integrity: sha512-cbB/fNQuVMNEBStv8mo4SG24cBE/gw5IXZ+tK4McczHdZdPqKsRlwCt/ckRWZoerl9zfsGHH5yhst7S4CijUQQ==}
     engines: {node: '>=22'}
 
-  '@scalar/types@0.34.0':
-    resolution: {integrity: sha512-Je+/3uKnJhGU4p4U0Zg+DmyYoldPhe8jKAlSzMk+lh7cKegV/gkPBfjgtWQ+yXiAfIUBe0vwISUI7aupGxKOIw==}
+  '@scalar/types@0.34.1':
+    resolution: {integrity: sha512-bamoN6HE41k8Gv8JFBZCgCdkPbGs26Qt7AEtoZZvNLI2fD7DqqgAlOEe2fBMzMw5UEjNt13tnIeIJdbQKdgNdg==}
     engines: {node: '>=22'}
 
   '@scalar/validation@0.6.9':
@@ -6977,28 +6977,28 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
-  '@scalar/client-side-rendering@0.4.26':
+  '@scalar/client-side-rendering@0.4.27':
     dependencies:
       '@scalar/helpers': 0.21.0
-      '@scalar/schemas': 0.22.0
-      '@scalar/types': 0.34.0
+      '@scalar/schemas': 0.22.1
+      '@scalar/types': 0.34.1
       '@scalar/validation': 0.6.9
 
   '@scalar/helpers@0.21.0': {}
 
-  '@scalar/nextjs-api-reference@0.12.25(next@16.4.6(@babel/core@7.29.13)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
+  '@scalar/nextjs-api-reference@0.12.26(next@16.4.6(@babel/core@7.29.13)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@scalar/client-side-rendering': 0.4.26
+      '@scalar/client-side-rendering': 0.4.27
       next: 16.4.6(@babel/core@7.29.13)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
 
-  '@scalar/schemas@0.22.0':
+  '@scalar/schemas@0.22.1':
     dependencies:
       '@scalar/helpers': 0.21.0
-      '@scalar/types': 0.34.0
+      '@scalar/types': 0.34.1
       '@scalar/validation': 0.6.9
 
-  '@scalar/types@0.34.0':
+  '@scalar/types@0.34.1':
     dependencies:
       '@scalar/helpers': 0.21.0
       nanoid: 6.0.2
