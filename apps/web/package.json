@@ -58,7 +58,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^10.16.0",
     "eslint-config-next": "16.5.0",
-    "eslint-config-turbo": "^2.11.13",
+    "eslint-config-turbo": "^2.11.14",
     "eslint-plugin-oxlint": "^1.96.0",
     "oxlint": "^1.96.0",
     "shadcn": "^4.24.1",
