@@ -7,9 +7,8 @@
     "build:only": "next build",
     "dev": "next dev",
     "start": "next start",
-    "types:check": "next typegen && fumadocs-mdx && tsc --noEmit",
+    "types:check": "next typegen && tsc --noEmit",
     "tsc": "pnpm run types:check",
-    "postinstall": "fumadocs-mdx",
     "lint": "oxlint && eslint",
     "stylelint": "stylelint --allow-empty-input \"./**/*.css\""
   },
