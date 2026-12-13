@@ -12,17 +12,29 @@ function stringClaim(value: unknown): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
-// `groups` is documented as an array of group names, but it is an untyped claim
-// like the rest. Anything else used to be stringified verbatim into the column
-// that lib/rbac/resolver.ts reads, where it matches no role mapping and leaves
-// the user on the default role with nothing said about why. Keep the string
-// members and report the shapes that are being dropped.
+// The claim that holds the user's groups, and the scopes to ask for. Some
+// providers send groups under another name or scope, such as Pocket ID's
+// `client_groups`, which lists only the groups the client allows.
+const oidcGroupsClaim = process.env.OIDC_GROUPS_CLAIM?.trim() || "groups";
+const configuredScopes = (process.env.OIDC_SCOPES ?? "").split(/[\s,]+/).filter(Boolean);
+const oidcScopes =
+  configuredScopes.length === 0
+    ? ["openid", "profile", "email", "groups"]
+    : configuredScopes.includes("openid")
+      ? configuredScopes
+      : ["openid", ...configuredScopes];
+
+// The groups claim is documented as an array of group names, but it is an
+// untyped claim like the rest. Anything else used to be stringified verbatim
+// into the column that lib/rbac/resolver.ts reads, where it matches no role
+// mapping and leaves the user on the default role with nothing said about why.
+// Keep the string members and report the shapes that are being dropped.
 function groupsClaim(value: unknown): string[] {
   if (value === undefined || value === null) return [];
 
   if (!Array.isArray(value)) {
     console.warn(
-      `[auth] OIDC \`groups\` claim is ${typeof value}, expected an array; no groups mapped`,
+      `[auth] OIDC \`${oidcGroupsClaim}\` claim is ${typeof value}, expected an array; no groups mapped`,
     );
     return [];
   }
@@ -31,7 +43,7 @@ function groupsClaim(value: unknown): string[] {
   const dropped = value.length - groups.length;
   if (dropped > 0) {
     console.warn(
-      `[auth] OIDC \`groups\` claim: ignoring ${dropped} non-string ${
+      `[auth] OIDC \`${oidcGroupsClaim}\` claim: ignoring ${dropped} non-string ${
         dropped === 1 ? "entry" : "entries"
       }`,
     );
@@ -76,7 +88,7 @@ export const auth = betterAuth({
           discoveryUrl: `${process.env.OIDC_ISSUER}/.well-known/openid-configuration`,
           clientId: process.env.OIDC_CLIENT_ID!,
           clientSecret: process.env.OIDC_CLIENT_SECRET!,
-          scopes: ["openid", "profile", "email", "groups"],
+          scopes: oidcScopes,
           pkce: true,
           mapProfileToUser: (profile) => ({
             name: stringClaim(profile.display_name) || profile.name,
@@ -84,7 +96,7 @@ export const auth = betterAuth({
             givenName: stringClaim(profile.given_name),
             familyName: stringClaim(profile.family_name),
             preferredUsername: stringClaim(profile.preferred_username),
-            groups: JSON.stringify(groupsClaim(profile.groups)),
+            groups: JSON.stringify(groupsClaim(profile[oidcGroupsClaim])),
           }),
         },
       ],

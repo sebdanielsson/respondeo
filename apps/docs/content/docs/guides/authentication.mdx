@@ -77,7 +77,7 @@ Your identity provider must support:
 
 - **OpenID Connect Discovery** - `/.well-known/openid-configuration` endpoint
 - **Authorization Code Flow** with PKCE
-- **Scopes**: `openid`, `profile`, `email`, `groups`
+- **Scopes**: `openid`, `profile`, `email`, `groups` (change them with `OIDC_SCOPES`)
 
 ### Callback URL
 
@@ -104,6 +104,13 @@ The app expects the following claims in the ID token:
 | `preferred_username` | No       | Username                            |
 | `picture`            | No       | Profile image URL                   |
 | `groups`             | No       | Array of group memberships for RBAC |
+
+If your provider sends groups under another claim or scope, set them:
+
+```bash
+OIDC_GROUPS_CLAIM=client_groups              # Claim that holds the groups (default: groups)
+OIDC_SCOPES="openid profile email client_groups" # Space- or comma-separated; openid is always requested
+```
 
 ## Provider-Specific Setup
 
@@ -183,6 +190,13 @@ OIDC_CLIENT_SECRET=your-client-secret
 OIDC_ISSUER=https://pocket-id.example.com
 OIDC_CLIENT_ID=your-client-id
 OIDC_CLIENT_SECRET=your-client-secret
+```
+
+Pocket ID 3.1 and later can send only the groups the client allows, in a `client_groups` claim that comes with the `client_groups` scope:
+
+```bash
+OIDC_GROUPS_CLAIM=client_groups
+OIDC_SCOPES="openid profile email client_groups"
 ```
 
 ### Google Workspace
