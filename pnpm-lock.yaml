@@ -431,8 +431,8 @@ importers:
         specifier: ^1.9.0
         version: 1.9.0
       giget:
-        specifier: ^3.3.1
-        version: 3.3.1
+        specifier: ^3.3.2
+        version: 3.3.2
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -3722,8 +3722,8 @@ packages:
   get-tsconfig@4.14.7:
     resolution: {integrity: sha512-uT5DTS9DxGH3MRSl+tqgUAeHHOG9eiJQQS6U3fWoP3W2o3qeo8EZTGXVy97+/0RGZTykasxCr2coaVs/vGsujA==}
 
-  giget@3.3.1:
-    resolution: {integrity: sha512-r+mvuDjrjMpsdw46Kmeydb8bdHm7wOKw8wNBtTndkjbPjgAp5oUJUxRE76wZFknxIPokfWvep2qSXK37aXE6zg==}
+  giget@3.3.2:
+    resolution: {integrity: sha512-QvDrtEcSjwEUx0vzeY8TINwz3PVwAKs0xHYtHGSZfQ3V3ZMtUFFzW+ecUB4zB6a2ffHbXclNDafr/p/Z/kMUag==}
     hasBin: true
 
   github-slugger@2.0.0:
@@ -8588,7 +8588,7 @@ snapshots:
     dependencies:
       resolve-pkg-maps: 1.0.0
 
-  giget@3.3.1: {}
+  giget@3.3.2: {}
 
   github-slugger@2.0.0: {}
 
@@ -10872,7 +10872,7 @@ snapshots:
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
-      postcss: 8.5.34
+      postcss: 8.5.35
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
