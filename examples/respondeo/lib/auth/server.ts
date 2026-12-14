@@ -4,6 +4,8 @@ import { genericOAuth } from "better-auth/plugins";
 import { apiKey } from "@better-auth/api-key";
 import { db } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
+import { eq } from "drizzle-orm";
+import { groupsFromIdToken, oidcScopes } from "./oidc-groups";
 
 // Claims outside the OIDC core profile are untyped (`unknown`), and every field
 // they feed is a text column, so anything non-string is dropped rather than
@@ -12,43 +14,21 @@ function stringClaim(value: unknown): string | undefined {
   return typeof value === "string" ? value : undefined;
 }
 
-// The claim that holds the user's groups, and the scopes to ask for. Some
-// providers send groups under another name or scope, such as Pocket ID's
-// `client_groups`, which lists only the groups the client allows.
-const oidcGroupsClaim = process.env.OIDC_GROUPS_CLAIM?.trim() || "groups";
-const configuredScopes = (process.env.OIDC_SCOPES ?? "").split(/[\s,]+/).filter(Boolean);
-const oidcScopes =
-  configuredScopes.length === 0
-    ? ["openid", "profile", "email", "groups"]
-    : configuredScopes.includes("openid")
-      ? configuredScopes
-      : ["openid", ...configuredScopes];
-
-// The groups claim is documented as an array of group names, but it is an
-// untyped claim like the rest. Anything else used to be stringified verbatim
-// into the column that lib/rbac/resolver.ts reads, where it matches no role
-// mapping and leaves the user on the default role with nothing said about why.
-// Keep the string members and report the shapes that are being dropped.
-function groupsClaim(value: unknown): string[] {
-  if (value === undefined || value === null) return [];
-
-  if (!Array.isArray(value)) {
-    console.warn(
-      `[auth] OIDC \`${oidcGroupsClaim}\` claim is ${typeof value}, expected an array; no groups mapped`,
-    );
-    return [];
-  }
-
-  const groups = value.filter((entry): entry is string => typeof entry === "string");
-  const dropped = value.length - groups.length;
-  if (dropped > 0) {
-    console.warn(
-      `[auth] OIDC \`${oidcGroupsClaim}\` claim: ignoring ${dropped} non-string ${
-        dropped === 1 ? "entry" : "entries"
-      }`,
-    );
-  }
-  return groups;
+// Store the groups from the OIDC provider's ID token each time better-auth
+// saves the account's tokens, which it does at every sign-in before it loads
+// the user for the session.
+async function storeOidcGroups(account: {
+  providerId: string;
+  userId: string;
+  idToken?: string | null;
+}) {
+  if (account.providerId !== process.env.OIDC_PROVIDER_ID) return;
+  const groups = groupsFromIdToken(account.idToken);
+  if (groups === null) return;
+  await db
+    .update(schema.user)
+    .set({ groups: JSON.stringify(groups) })
+    .where(eq(schema.user.id, account.userId));
 }
 
 export const auth = betterAuth({
@@ -88,15 +68,17 @@ export const auth = betterAuth({
           discoveryUrl: `${process.env.OIDC_ISSUER}/.well-known/openid-configuration`,
           clientId: process.env.OIDC_CLIENT_ID!,
           clientSecret: process.env.OIDC_CLIENT_SECRET!,
-          scopes: oidcScopes,
+          scopes: oidcScopes(),
           pkce: true,
+          // Reload the user at every sign-in, so the session carries the
+          // groups storeOidcGroups just wrote rather than the ones from before.
+          overrideUserInfo: true,
           mapProfileToUser: (profile) => ({
             name: stringClaim(profile.display_name) || profile.name,
             displayName: stringClaim(profile.display_name),
             givenName: stringClaim(profile.given_name),
             familyName: stringClaim(profile.family_name),
             preferredUsername: stringClaim(profile.preferred_username),
-            groups: JSON.stringify(groupsClaim(profile[oidcGroupsClaim])),
           }),
         },
       ],
@@ -137,6 +119,12 @@ export const auth = betterAuth({
     cookieCache: {
       enabled: true,
       maxAge: 5 * 60, // 5 minutes
+    },
+  },
+  databaseHooks: {
+    account: {
+      create: { after: storeOidcGroups },
+      update: { after: storeOidcGroups },
     },
   },
 });

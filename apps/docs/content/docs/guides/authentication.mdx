@@ -105,6 +105,8 @@ The app expects the following claims in the ID token:
 | `picture`            | No       | Profile image URL                   |
 | `groups`             | No       | Array of group memberships for RBAC |
 
+Groups are read from the ID token and stored at every sign-in, so a change at the provider applies at the user's next sign-in.
+
 If your provider sends groups under another claim or scope, set them:
 
 ```bash
