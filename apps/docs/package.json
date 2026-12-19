@@ -33,7 +33,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "16.5.2",
-    "eslint-config-turbo": "^2.11.15",
+    "eslint-config-turbo": "^2.11.16",
     "eslint-plugin-oxlint": "^1.98.0",
     "oxlint": "^1.98.0",
     "stylelint": "^18.2.0",
