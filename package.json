@@ -22,7 +22,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "oxfmt": "^0.83.0",
-    "turbo": "^2.11.15",
+    "turbo": "^2.11.16",
     "typescript": "~6.0.3"
   },
   "devEngines": {
