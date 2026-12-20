@@ -34,6 +34,8 @@ overrides:
   # declare ESLint 10 as a peer, although they run fine on it. Drop each line once
   # upstream ships support: eslint-plugin-import has it on main (unreleased),
   # jsx-eslint/eslint-plugin-jsx-a11y#1075, jsx-eslint/eslint-plugin-react#3977.
+  # These only apply inside this workspace: examples/respondeo is installed
+  # standalone, so scaffolded apps keep the warnings until upstream releases.
   eslint-plugin-import@2>eslint:peer: ^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9 || ^10
   eslint-plugin-jsx-a11y@6>eslint:peer: ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9 || ^10
   eslint-plugin-react@7>eslint:peer: ^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7 || ^10
