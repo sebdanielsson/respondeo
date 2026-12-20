@@ -32,7 +32,7 @@
     "@better-auth/drizzle-adapter": "~1.7.30",
     "@scalar/nextjs-api-reference": "^0.12.31",
     "@vercel/analytics": "^2.0.1",
-    "ai": "^7.1.9",
+    "ai": "^7.1.10",
     "better-auth": "~1.7.30",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
