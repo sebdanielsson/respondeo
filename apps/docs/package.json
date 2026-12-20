@@ -17,7 +17,7 @@
     "cn": "^0.5.2",
     "fumadocs-core": "17.0.1",
     "fumadocs-mdx": "16.1.4",
-    "fumadocs-ui": "npm:@fumadocs/base-ui@17.0.1",
+    "fumadocs-ui": "17.0.1",
     "lucide-react": "^1.94.0",
     "next": "16.5.2",
     "react": "^19.3.1",
