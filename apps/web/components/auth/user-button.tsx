@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Book, LogIn, LogOut, Settings } from "lucide-react";
 import { GitHub } from "@/components/icons";
 import { useSession, signOut } from "@/lib/auth/client";
@@ -25,6 +26,7 @@ interface UserButtonProps {
 }
 
 export function UserButton({ isAdmin = false, isLoggedIn = false }: UserButtonProps) {
+  const router = useRouter();
   const { data: session, isPending } = useSession();
 
   if (isPending) {
@@ -103,7 +105,8 @@ export function UserButton({ isAdmin = false, isLoggedIn = false }: UserButtonPr
             signOut({
               fetchOptions: {
                 onSuccess: () => {
-                  window.location.href = "/sign-in";
+                  router.push("/sign-in");
+                  router.refresh();
                 },
               },
             })
